@@ -1,0 +1,56 @@
+####################
+# DISCORD
+####################
+[discord.main]
+Token = ""
+Server = "1423276650778460180"
+IgnoreBots = true
+RemoteNickFormat = "[Telegram] {NICK}: "
+
+####################
+# TELEGRAM
+####################s
+[telegram.main]
+Token = ""
+IgnoreBots = true
+RemoteNickFormat = "[Discord] {NICK}: "
+
+####################
+# GATEWAY
+####################
+[[gateway]]
+name = "bridge"
+enable = true
+
+[[gateway.inout]]
+account = "discord.main"
+channel = "hangout"
+
+[[gateway.inout]]
+account = "telegram.main"
+channel = "-1003238103627"
+
+####################
+# GENERAL
+####################
+[general]
+Debug = true
+
+# --- Replies / Quotes ---
+QuoteDisable = false
+QuoteLengthLimit = 0
+# Минималистичный формат реплая: текст сообщения + стрелка + полный текст сообщения, на которое идёт ответ
+QuoteFormat = "{MESSAGE} ↩ {QUOTEMESSAGE}"
+
+# --- Optional settings ---
+EditDisable = false
+EditSuffix = " (edited)"
+IgnoreNicks = ""
+IgnoreMessages = ""
+ReplaceMessages = []
+ReplaceNicks = []
+ExtractNicks = [["otherbot","<(.*?)>\\s+"]]
+ShowJoinPart = false
+StripNick = false
+ShowTopicChange = false
+PreserveThreading = false
